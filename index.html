@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Наталья!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #764ba2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .message {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .from {
+            font-size: 2em;
+            color: #FFD700;
+            margin-top: 40px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .balloons {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 2em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .cake {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+
+        .initial-screen {
+            display: block;
+        }
+
+        .congratulations-screen {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .show {
+            display: block;
+            animation: fadeIn 1s ease-in;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="initial-screen" id="initialScreen">
+            <div class="balloons">🎈🎉🎈</div>
+            <h1>С Днём Рождения!</h1>
+            <div class="subtitle">Любимая мамочка!</div>
+            <div class="cake">🎂</div>
+            <button class="btn" onclick="showCongratulations()">Узнать поздравление</button>
+        </div>
+
+        <div class="congratulations-screen hidden" id="congratulationsScreen">
+            <div class="balloons">🎈🎉🎈</div>
+            <h1>С Днём Рождения!</h1>
+            <div class="subtitle">Любимая мамочка!</div>
+            <div class="cake">🎂</div>
+
+            <div class="message">
+                <p>Дорогая мамуля!</p>
+                <br>
+                <p>Поздравляю тебя с Днём Рождения! Желаю тебе крепкого здоровья, бесконечного счастья и радости каждый
+                    день. Пусть все твои мечты сбываются, а в жизни будет только добро и любовь!</p>
+                <br>
+                <p>Спасибо тебе за всё, что ты для меня делаешь. Ты самая лучшая мама на свете! <span
+                        class="heart">❤️</span></p>
+                <br>
+                <p>Люблю тебя бесканечно сильно!</p>
+            </div>
+
+            <div class="from">С любовью, твой Артём🥰😍😘 <span class="heart">❤️</span></div>
+            <div class="balloons">🎊🎁🎊</div>
+        </div>
+    </div>
+
+    <script>
+        function showCongratulations() {
+            document.getElementById('initialScreen').classList.add('hidden');
+            document.getElementById('congratulationsScreen').classList.remove('hidden');
+            document.getElementById('congratulationsScreen').classList.add('show');
+        }
+    </script>
+</body>
+
+</html>
